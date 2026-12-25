@@ -1,0 +1,150 @@
+{
+  "config": {
+    "flow_title": "Kubu sensor {address}",
+    "step": {
+      "user": {
+        "title": "Add Kubu Smart sensors",
+        "description": "Each sensor needs its key from your Kubu account.",
+        "menu_options": {
+          "account": "Sign in to Kubu (fetches the keys)",
+          "manual": "Enter a key by hand"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "Kubu sensor found",
+        "description": "Sensor {address} needs its key from your Kubu account.",
+        "menu_options": {
+          "account": "Sign in to Kubu (fetches the keys)",
+          "manual_key": "Enter the key by hand"
+        }
+      },
+      "account": {
+        "title": "Sign in to Kubu",
+        "description": "Use the email and password from the Kubu app. They're sent only to Kubu, used once to read your sensors' keys, and not saved. Accounts that sign in with Google don't work here.",
+        "data": {
+          "email": "Email",
+          "password": "Password"
+        }
+      },
+      "sensors": {
+        "title": "Choose sensors",
+        "description": "These sensors are in your Kubu account and not in Home Assistant yet.",
+        "data": {
+          "sensors": "Sensors to add"
+        }
+      },
+      "manual": {
+        "title": "Enter a key by hand",
+        "description": "Pick a sensor Home Assistant has heard over Bluetooth and enter its dpKey and type from your Kubu account (bleNodes[].dpKey, .class and .type).",
+        "data": {
+          "address": "Sensor",
+          "name": "Name",
+          "dp_key": "dpKey (32 hex characters)",
+          "sensor_type": "Sensor type",
+          "skip_key_check": "Skip key check"
+        }
+      },
+      "manual_key": {
+        "title": "Enter the key by hand",
+        "description": "Sensor {address}: enter its dpKey and type from your Kubu account (bleNodes[].dpKey, .class and .type).",
+        "data": {
+          "name": "Name",
+          "dp_key": "dpKey (32 hex characters)",
+          "sensor_type": "Sensor type",
+          "skip_key_check": "Skip key check"
+        }
+      }
+    },
+    "error": {
+      "invalid_key_format": "The dpKey must be 32 hex characters.",
+      "wrong_key": "The latest broadcast from this sensor didn't decrypt to a valid status with this key. Check the key, or open/close the sensor and try again.",
+      "not_provisioned": "This sensor is still in setup mode. Add it in the Kubu app first so it gets its keys.",
+      "invalid_auth": "Kubu didn't accept that email and password.",
+      "email_not_verified": "Verify your email address in the Kubu app first, then try again.",
+      "cannot_connect": "Couldn't get your sensors from Kubu. Check the internet connection and try again.",
+      "no_sensor_selected": "Choose at least one sensor."
+    },
+    "abort": {
+      "already_configured": "This sensor is already set up.",
+      "no_devices_found": "No Kubu sensors heard over Bluetooth yet. Make sure a Bluetooth adapter or ESPHome Bluetooth proxy is in range, then trigger the sensor.",
+      "all_configured": "All the sensors in your Kubu account are already set up.",
+      "no_account_sensors": "No Bluetooth sensors with a key were found in this Kubu account.",
+      "sensor_not_in_account": "This sensor isn't in that Kubu account, or its type isn't supported.",
+      "unsupported_sensors": "The sensors in this Kubu account are of a type that isn't supported.",
+      "names_updated": "All your sensors were already set up. Their names have been updated from your Kubu account."
+    }
+  },
+  "selector": {
+    "sensor_type": {
+      "options": {
+        "door": "Smart Door sensor (sensorClass = door)",
+        "logic_2": "Logic 2",
+        "logic_3": "Logic 3",
+        "logic_4": "Logic 4 (standard window)",
+        "logic_5": "Logic 5",
+        "logic_8": "Logic 8 (Anywhere door)",
+        "logic_9": "Logic 9 (tilt-and-turn window)",
+        "logic_10": "Logic 10",
+        "logic_11": "Logic 11",
+        "logic_12": "Logic 12",
+        "logic_40": "Logic 40",
+        "logic_41": "Logic 41 (window)"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "opening": {
+        "name": "Opening"
+      },
+      "tamper": {
+        "name": "Tamper"
+      },
+      "lock": {
+        "name": "Lock"
+      }
+    },
+    "event": {
+      "vibration": {
+        "name": "Vibration",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "vibration": "Vibration"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "open": "Open",
+          "closed": "Closed",
+          "secure": "Secure",
+          "locked": "Locked",
+          "unlocked": "Unlocked",
+          "tilt": "Tilted",
+          "tampered": "Tampered",
+          "unknown": "Unknown"
+        }
+      },
+      "battery_level": {
+        "name": "Battery",
+        "state": {
+          "good": "Good",
+          "low": "Low",
+          "critical": "Critical",
+          "unknown": "Unknown"
+        }
+      },
+      "battery_voltage": {
+        "name": "Battery voltage"
+      },
+      "signal_strength": {
+        "name": "Signal strength"
+      }
+    }
+  }
+}
